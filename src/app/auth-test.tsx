@@ -143,6 +143,7 @@ export default function AuthTest() {
         });
         setPassword("");
         setConfirmPassword("");
+        router.replace("/");
       } else {
         setFeedback({
           type: "info",
@@ -196,6 +197,7 @@ export default function AuthTest() {
       });
       setPassword("");
       setConfirmPassword("");
+      router.replace("/");
     } catch (err: unknown) {
       const errorMsg =
         err instanceof Error ? err.message : "Terjadi kesalahan tidak terduga.";
@@ -249,9 +251,11 @@ export default function AuthTest() {
         contentContainerStyle={styles.container}
         keyboardShouldPersistTaps="handled"
       >
-        <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-          <Text style={styles.backButtonText}>← KEMBALI KE BERANDA</Text>
-        </TouchableOpacity>
+        {user && (
+          <TouchableOpacity style={styles.backButton} onPress={handleBack}>
+            <Text style={styles.backButtonText}>← KEMBALI KE BERANDA</Text>
+          </TouchableOpacity>
+        )}
 
         <View style={styles.card}>
           <Text style={styles.title}>Modul 4: Fitur Authentication</Text>

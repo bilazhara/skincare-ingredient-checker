@@ -2,6 +2,7 @@
 import { Link, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import {
+  ActivityIndicator,
   Platform,
   SafeAreaView,
   ScrollView,
@@ -14,6 +15,7 @@ import {
 
 import { combinations, ingredients } from "../data";
 import { useAuth } from "../context/AuthContext";
+import { supabase } from "../lib/supabase";
 import styles from "../styles";
 import type { CombineResult, Ingredient } from "../types";
 import { checkCombination } from "../utils";
@@ -54,7 +56,8 @@ const getStatus = (r?: CombineResult) => {
 
 export default function Index() {
   const router = useRouter();
-  const { user } = useAuth();
+  const { user, isLoading } = useAuth();
+  const [loggingOut, setLoggingOut] = useState(false);
 
   const [search, setSearch] = useState("");
   const [selected1, setSelected1] = useState<string | null>(null);
@@ -144,6 +147,29 @@ export default function Index() {
     );
   };
 
+  if (isLoading || !user) {
+    return (
+      <SafeAreaView
+        style={[
+          styles.safeArea,
+          { justifyContent: "center", alignItems: "center" },
+        ]}
+      >
+        <ActivityIndicator size="large" color="#2E7D32" />
+        <Text
+          style={{
+            marginTop: 12,
+            color: "#2E7D32",
+            fontFamily: Platform.OS === "ios" ? "Courier" : "monospace",
+            fontSize: 13,
+          }}
+        >
+          Memeriksa sesi pengguna...
+        </Text>
+      </SafeAreaView>
+    );
+  }
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView
@@ -164,18 +190,57 @@ export default function Index() {
                 borderRadius: 6,
                 padding: 10,
                 marginBottom: 16,
+                flexDirection: "row",
+                justifyContent: "space-between",
+                alignItems: "center",
               }}
             >
-              <Text
+              <View style={{ flex: 1, marginRight: 8 }}>
+                <Text
+                  style={{
+                    fontFamily: Platform.OS === "ios" ? "Courier" : "monospace",
+                    color: "#2E7D32",
+                    fontSize: 12,
+                    fontWeight: "bold",
+                  }}
+                  numberOfLines={1}
+                >
+                  👤 {user.email}
+                </Text>
+              </View>
+
+              <TouchableOpacity
+                onPress={async () => {
+                  if (loggingOut) return;
+                  setLoggingOut(true);
+                  try {
+                    await supabase.auth.signOut();
+                  } finally {
+                    setLoggingOut(false);
+                  }
+                }}
+                disabled={loggingOut}
+                activeOpacity={0.8}
                 style={{
-                  fontFamily: Platform.OS === "ios" ? "Courier" : "monospace",
-                  color: "#2E7D32",
-                  fontSize: 12,
-                  fontWeight: "bold",
+                  backgroundColor: "#FFEBEE",
+                  borderWidth: 1,
+                  borderColor: "#D32F2F",
+                  paddingHorizontal: 8,
+                  paddingVertical: 5,
+                  borderRadius: 4,
                 }}
               >
-                👤 Login sebagai: {user.email}
-              </Text>
+                <Text
+                  style={{
+                    fontFamily: Platform.OS === "ios" ? "Courier" : "monospace",
+                    color: "#D32F2F",
+                    fontSize: 11,
+                    fontWeight: "bold",
+                  }}
+                >
+                  {loggingOut ? "LOGOUT..." : "[ LOGOUT ]"}
+                </Text>
+              </TouchableOpacity>
             </View>
           )}
 
