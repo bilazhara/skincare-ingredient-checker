@@ -2,12 +2,10 @@
 import type { CameraType } from "expo-camera";
 import { CameraView, useCameraPermissions } from "expo-camera";
 import * as ImagePicker from "expo-image-picker";
-import { Stack } from "expo-router";
 import { useRef, useState } from "react";
 import {
     Alert,
     Image,
-    Platform,
     Pressable,
     ScrollView,
     StyleSheet,
@@ -16,7 +14,8 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-const MONO = Platform.OS === "ios" ? "Courier" : "monospace";
+import BottomNav from "../components/BottomNav";
+import { colors } from "../theme";
 
 // 1.2 EXPORT DEFAULT FUNCTION
 export default function ScanScreen() {
@@ -82,14 +81,14 @@ export default function ScanScreen() {
         <View style={[styles.screen, styles.center]}>
           <Text style={styles.message}>Aplikasi membutuhkan akses kamera</Text>
           <Pressable style={styles.button} onPress={requestPermission}>
-            <Text style={styles.buttonText}>[ IZINKAN KAMERA ]</Text>
+            <Text style={styles.buttonText}>Izinkan kamera</Text>
           </Pressable>
           <Pressable
             style={[styles.button, styles.buttonOutline]}
             onPress={() => setShowCamera(false)}
           >
             <Text style={[styles.buttonText, styles.buttonOutlineText]}>
-              [ BATAL ]
+              Batal
             </Text>
           </Pressable>
         </View>
@@ -108,8 +107,8 @@ export default function ScanScreen() {
             style={[styles.cameraBtn, styles.cameraBtnLight]}
             onPress={() => setShowCamera(false)}
           >
-            <Text style={[styles.buttonText, { color: "#2E7D32" }]}>
-              [ BATAL ]
+            <Text style={[styles.buttonText, { color: colors.primary }]}>
+              Batal
             </Text>
           </Pressable>
 
@@ -117,13 +116,13 @@ export default function ScanScreen() {
             style={[styles.cameraBtn, styles.cameraBtnLight]}
             onPress={toggleFacing}
           >
-            <Text style={[styles.buttonText, { color: "#2E7D32" }]}>
-              [ GANTI ]
+            <Text style={[styles.buttonText, { color: colors.primary }]}>
+              Ganti
             </Text>
           </Pressable>
 
           <Pressable style={styles.cameraBtn} onPress={takePhoto}>
-            <Text style={styles.buttonText}>[ AMBIL ]</Text>
+            <Text style={styles.buttonText}>Ambil</Text>
           </Pressable>
         </View>
       </View>
@@ -133,37 +132,29 @@ export default function ScanScreen() {
   // 2.4 MAIN RENDER SECTION
   return (
     <View style={styles.screen}>
-      <Stack.Screen
-        options={{
-          title: "Scan Label",
-          headerStyle: { backgroundColor: "#F1F8F1" },
-          headerTintColor: "#2E7D32",
-        }}
-      />
-
-      <ScrollView
-        contentContainerStyle={[
-          styles.container,
-          { paddingBottom: insets.bottom + 24 },
-        ]}
-      >
+      <ScrollView contentContainerStyle={styles.container}>
         <View style={styles.card}>
-          <Text style={styles.title}>Scan Label Skincare</Text>
+          <Text style={styles.title}>Scan label</Text>
           <Text style={styles.subtitle}>
-            Foto label komposisi produk, atau pilih dari galeri
+            Foto komposisi produk, atau pilih dari galeri
           </Text>
 
           <Pressable style={styles.button} onPress={() => setShowCamera(true)}>
-            <Text style={styles.buttonText}>[ FOTO LANGSUNG ]</Text>
+            <Text style={styles.buttonText}>Foto langsung</Text>
           </Pressable>
 
-          <Pressable style={styles.button} onPress={pickFromGallery}>
-            <Text style={styles.buttonText}>[ PILIH DARI GALERI ]</Text>
+          <Pressable
+            style={[styles.button, styles.buttonOutline]}
+            onPress={pickFromGallery}
+          >
+            <Text style={[styles.buttonText, styles.buttonOutlineText]}>
+              Pilih dari galeri
+            </Text>
           </Pressable>
 
           {photoUri && (
             <View style={styles.previewBox}>
-              <Text style={styles.previewLabel}>HASIL FOTO</Text>
+              <Text style={styles.previewLabel}>Hasil foto</Text>
 
               <View>
                 <Image source={{ uri: photoUri }} style={styles.preview} />
@@ -175,71 +166,69 @@ export default function ScanScreen() {
               </View>
 
               <Pressable style={styles.button} onPress={retakePhoto}>
-                <Text style={styles.buttonText}>[ FOTO ULANG ]</Text>
+                <Text style={styles.buttonText}>Foto ulang</Text>
               </Pressable>
             </View>
           )}
         </View>
       </ScrollView>
+
+      <BottomNav active="scan" />
     </View>
   );
 }
 
 // 1.3 STYLESHEET SECTION
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: "#F1F8F1" },
-  container: { padding: 16 },
+  screen: { flex: 1, backgroundColor: colors.bg },
+  container: { padding: 16, paddingBottom: 24 },
   center: { justifyContent: "center", alignItems: "center", padding: 16 },
 
   card: {
-    backgroundColor: "#FFFFFF",
-    borderWidth: 2,
-    borderColor: "#2E7D32",
-    borderRadius: 10,
-    padding: 16,
+    backgroundColor: colors.card,
+    borderWidth: 1,
+    borderColor: colors.primaryBorder,
+    borderRadius: 24,
+    padding: 20,
   },
   title: {
-    fontFamily: MONO,
-    fontSize: 20,
-    fontWeight: "bold",
-    color: "#2E7D32",
-    textAlign: "center",
+    fontSize: 22,
+    fontWeight: "700",
+    color: colors.text,
   },
   subtitle: {
-    fontFamily: MONO,
-    fontSize: 12,
-    color: "#388E3C",
-    textAlign: "center",
-    marginTop: 6,
-    marginBottom: 16,
+    fontSize: 14,
+    color: colors.textMuted,
+    marginTop: 4,
+    marginBottom: 12,
   },
   message: {
-    fontFamily: MONO,
     fontSize: 14,
-    color: "#2E7D32",
+    color: colors.text,
     textAlign: "center",
     marginBottom: 12,
   },
 
   button: {
-    backgroundColor: "#E8F5E9",
-    borderWidth: 1.5,
-    borderColor: "#2E7D32",
-    borderRadius: 6,
+    backgroundColor: colors.primary,
+    borderRadius: 14,
     paddingVertical: 14,
     paddingHorizontal: 16,
     marginTop: 10,
     alignSelf: "stretch",
   },
   buttonText: {
-    fontFamily: MONO,
-    fontSize: 13,
-    fontWeight: "bold",
-    color: "#2E7D32",
+    fontSize: 15,
+    fontWeight: "700",
+    color: "#FFFFFF",
     textAlign: "center",
   },
-  buttonOutline: { backgroundColor: "#FFFFFF" },
-  buttonOutlineText: { color: "#388E3C" },
+  buttonOutline: {
+    backgroundColor: colors.card,
+    borderWidth: 1.5,
+    borderColor: colors.primaryBorder,
+  },
+  buttonOutlineText: { color: colors.primary },
 
   cameraActions: {
     position: "absolute",
@@ -254,30 +243,27 @@ const styles = StyleSheet.create({
   },
   cameraBtn: {
     flex: 1,
-    backgroundColor: "#E8F5E9",
-    borderWidth: 1.5,
-    borderColor: "#2E7D32",
-    borderRadius: 6,
+    backgroundColor: colors.primary,
+    borderRadius: 14,
     paddingVertical: 14,
   },
   cameraBtnLight: { backgroundColor: "#FFFFFF" },
 
   previewBox: {
     marginTop: 16,
-    backgroundColor: "#F1F8F1",
+    backgroundColor: colors.primarySoft,
     borderWidth: 1,
-    borderColor: "#81C784",
-    borderRadius: 6,
+    borderColor: colors.primaryBorder,
+    borderRadius: 14,
     padding: 10,
   },
   previewLabel: {
-    fontFamily: MONO,
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: "bold",
-    color: "#2E7D32",
+    color: colors.primary,
     marginBottom: 8,
   },
-  preview: { width: "100%", height: 300, borderRadius: 6 },
+  preview: { width: "100%", height: 300, borderRadius: 10 },
   closeBtn: {
     position: "absolute",
     top: 8,
@@ -285,14 +271,14 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: "#FFEBEE",
+    backgroundColor: colors.dangerBg,
     borderWidth: 1.5,
-    borderColor: "#D32F2F",
+    borderColor: colors.danger,
     justifyContent: "center",
     alignItems: "center",
   },
   closeText: {
-    color: "#D32F2F",
+    color: colors.danger,
     fontSize: 16,
     fontWeight: "bold",
     lineHeight: 18,

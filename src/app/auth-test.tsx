@@ -7,13 +7,14 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  TextInput,
   TouchableOpacity,
   View,
 } from "react-native";
 
+import AuthInput from "../components/AuthInput";
 import { useAuth } from "../context/AuthContext";
 import { supabase } from "../lib/supabase";
+import { colors } from "../theme";
 
 type AuthMode = "login" | "register";
 
@@ -245,7 +246,7 @@ export default function AuthTest() {
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === "ios" ? "padding" : undefined}
-      style={{ flex: 1 }}
+      style={{ flex: 1, backgroundColor: colors.bg }}
     >
       <ScrollView
         contentContainerStyle={styles.container}
@@ -253,7 +254,7 @@ export default function AuthTest() {
       >
         {user && (
           <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-            <Text style={styles.backButtonText}>← KEMBALI KE BERANDA</Text>
+            <Text style={styles.backButtonText}>← Kembali ke beranda</Text>
           </TouchableOpacity>
         )}
 
@@ -347,11 +348,11 @@ export default function AuthTest() {
               >
                 {loading ? (
                   <View style={styles.loadingRow}>
-                    <ActivityIndicator size="small" color="#D32F2F" />
+                    <ActivityIndicator size="small" color={colors.primaryDark} />
                     <Text style={styles.logoutButtonText}>Sedang Keluar...</Text>
                   </View>
                 ) : (
-                  <Text style={styles.logoutButtonText}>[ LOGOUT / KELUAR ]</Text>
+                  <Text style={styles.logoutButtonText}>Logout / Keluar</Text>
                 )}
               </TouchableOpacity>
             </View>
@@ -374,7 +375,7 @@ export default function AuthTest() {
                       mode === "login" && styles.tabTextActive,
                     ]}
                   >
-                    MASUK (LOGIN)
+                    Masuk (Login)
                   </Text>
                 </TouchableOpacity>
 
@@ -392,105 +393,50 @@ export default function AuthTest() {
                       mode === "register" && styles.tabTextActive,
                     ]}
                   >
-                    DAFTAR (REGISTER)
+                    Daftar (Register)
                   </Text>
                 </TouchableOpacity>
               </View>
 
               {/* Field Email */}
-              <View style={styles.inputGroup}>
-                <Text style={styles.inputLabel}>
-                  Email <Text style={styles.required}>*</Text>
-                </Text>
-                <TextInput
-                  style={[
-                    styles.input,
-                    errors.email ? styles.inputError : null,
-                  ]}
-                  placeholder="contoh: user@gmail.com"
-                  placeholderTextColor="#999"
-                  value={email}
-                  onChangeText={handleEmailChange}
-                  keyboardType="email-address"
-                  autoCapitalize="none"
-                  autoCorrect={false}
-                  editable={!loading}
-                />
-                {errors.email ? (
-                  <Text style={styles.errorText}>⚠️ {errors.email}</Text>
-                ) : null}
-              </View>
+              <AuthInput
+                icon="mail-outline"
+                placeholder="contoh: user@gmail.com"
+                value={email}
+                onChangeText={handleEmailChange}
+                keyboardType="email-address"
+                editable={!loading}
+                error={errors.email}
+              />
 
               {/* Field Password */}
-              <View style={styles.inputGroup}>
-                <View style={styles.labelRow}>
-                  <Text style={styles.inputLabel}>
-                    Kata Sandi <Text style={styles.required}>*</Text>
-                  </Text>
-                  <TouchableOpacity
-                    onPress={() => setShowPassword(!showPassword)}
-                    disabled={loading}
-                  >
-                    <Text style={styles.toggleText}>
-                      {showPassword ? "Sembunyikan" : "Tampilkan"}
-                    </Text>
-                  </TouchableOpacity>
-                </View>
-                <TextInput
-                  style={[
-                    styles.input,
-                    errors.password ? styles.inputError : null,
-                  ]}
-                  placeholder="Minimal 6 karakter"
-                  placeholderTextColor="#999"
-                  value={password}
-                  onChangeText={handlePasswordChange}
-                  secureTextEntry={!showPassword}
-                  autoCapitalize="none"
-                  autoCorrect={false}
-                  editable={!loading}
-                />
-                {errors.password ? (
-                  <Text style={styles.errorText}>⚠️ {errors.password}</Text>
-                ) : null}
-              </View>
+              <AuthInput
+                icon="lock-closed-outline"
+                placeholder="Kata sandi (minimal 6 karakter)"
+                value={password}
+                onChangeText={handlePasswordChange}
+                isPassword
+                visible={showPassword}
+                onToggleVisible={() => setShowPassword(!showPassword)}
+                editable={!loading}
+                error={errors.password}
+              />
 
               {/* Field Confirm Password (Hanya saat Register) */}
               {mode === "register" && (
-                <View style={styles.inputGroup}>
-                  <View style={styles.labelRow}>
-                    <Text style={styles.inputLabel}>
-                      Konfirmasi Kata Sandi <Text style={styles.required}>*</Text>
-                    </Text>
-                    <TouchableOpacity
-                      onPress={() => setShowConfirmPassword(!showConfirmPassword)}
-                      disabled={loading}
-                    >
-                      <Text style={styles.toggleText}>
-                        {showConfirmPassword ? "Sembunyikan" : "Tampilkan"}
-                      </Text>
-                    </TouchableOpacity>
-                  </View>
-                  <TextInput
-                    style={[
-                      styles.input,
-                      errors.confirmPassword ? styles.inputError : null,
-                    ]}
-                    placeholder="Ulangi kata sandi Anda"
-                    placeholderTextColor="#999"
-                    value={confirmPassword}
-                    onChangeText={handleConfirmPasswordChange}
-                    secureTextEntry={!showConfirmPassword}
-                    autoCapitalize="none"
-                    autoCorrect={false}
-                    editable={!loading}
-                  />
-                  {errors.confirmPassword ? (
-                    <Text style={styles.errorText}>
-                      ⚠️ {errors.confirmPassword}
-                    </Text>
-                  ) : null}
-                </View>
+                <AuthInput
+                  icon="lock-closed-outline"
+                  placeholder="Ulangi kata sandi"
+                  value={confirmPassword}
+                  onChangeText={handleConfirmPasswordChange}
+                  isPassword
+                  visible={showConfirmPassword}
+                  onToggleVisible={() =>
+                    setShowConfirmPassword(!showConfirmPassword)
+                  }
+                  editable={!loading}
+                  error={errors.confirmPassword}
+                />
               )}
 
               {/* Submit Button dengan Loading Indicator */}
@@ -515,7 +461,7 @@ export default function AuthTest() {
                   </View>
                 ) : (
                   <Text style={styles.submitButtonText}>
-                    {mode === "login" ? "[ MASUK ]" : "[ DAFTAR AKUN BARU ]"}
+                    {mode === "login" ? "Masuk" : "Daftar akun baru"}
                   </Text>
                 )}
               </TouchableOpacity>
@@ -531,7 +477,7 @@ const styles = StyleSheet.create({
   container: {
     flexGrow: 1,
     padding: 20,
-    backgroundColor: "#F4F8F4",
+    backgroundColor: colors.bg,
     alignItems: "center",
   },
   backButton: {
@@ -539,8 +485,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   backButtonText: {
-    fontFamily: Platform.OS === "ios" ? "Courier" : "monospace",
-    color: "#2E7D32",
+    color: colors.primary,
     fontWeight: "bold",
     fontSize: 14,
   },
@@ -548,37 +493,35 @@ const styles = StyleSheet.create({
     width: "100%",
     maxWidth: 460,
     padding: 24,
-    borderWidth: 2,
-    borderColor: "#2E7D32",
-    borderRadius: 8,
-    backgroundColor: "#FFFFFF",
-    shadowColor: "#2E7D32",
+    borderWidth: 1,
+    borderColor: colors.primaryBorder,
+    borderRadius: 24,
+    backgroundColor: colors.card,
+    shadowColor: colors.primary,
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1,
-    shadowRadius: 10,
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
     elevation: 3,
   },
   title: {
-    fontFamily: Platform.OS === "ios" ? "Courier" : "monospace",
     fontSize: 20,
     fontWeight: "bold",
-    color: "#1B5E20",
+    color: colors.text,
     textAlign: "center",
   },
   subtitle: {
-    fontFamily: Platform.OS === "ios" ? "Courier" : "monospace",
     fontSize: 13,
-    color: "#4A7C59",
+    color: colors.textMuted,
     textAlign: "center",
     marginTop: 6,
     marginBottom: 18,
   },
   statusBox: {
     padding: 14,
-    backgroundColor: "#F1F8E9",
-    borderRadius: 6,
+    backgroundColor: colors.primarySoft,
+    borderRadius: 14,
     borderWidth: 1,
-    borderColor: "#C8E6C9",
+    borderColor: colors.primaryBorder,
     marginBottom: 16,
   },
   statusHeader: {
@@ -588,73 +531,69 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   statusTitle: {
-    fontFamily: Platform.OS === "ios" ? "Courier" : "monospace",
     fontWeight: "bold",
     fontSize: 13,
-    color: "#2E7D32",
+    color: colors.primary,
   },
   badge: {
     paddingHorizontal: 8,
     paddingVertical: 3,
-    borderRadius: 4,
+    borderRadius: 999,
   },
   badgeActive: {
-    backgroundColor: "#C8E6C9",
+    backgroundColor: colors.successBg,
   },
   badgeInactive: {
     backgroundColor: "#EEEEEE",
   },
   badgeText: {
-    fontFamily: Platform.OS === "ios" ? "Courier" : "monospace",
     fontSize: 11,
     fontWeight: "bold",
   },
   badgeTextActive: {
-    color: "#1B5E20",
+    color: colors.success,
   },
   badgeTextInactive: {
     color: "#757575",
   },
   statusText: {
-    fontFamily: Platform.OS === "ios" ? "Courier" : "monospace",
     fontSize: 13,
-    color: "#333333",
+    color: colors.text,
     marginTop: 4,
   },
   statusSubText: {
-    fontFamily: Platform.OS === "ios" ? "Courier" : "monospace",
     fontSize: 12,
-    color: "#555555",
+    color: colors.textMuted,
     marginTop: 2,
   },
   bold: {
     fontWeight: "bold",
-    color: "#1B5E20",
+    color: colors.primaryDark,
   },
   feedbackBox: {
     padding: 12,
-    borderRadius: 6,
+    borderRadius: 12,
     marginBottom: 16,
     borderWidth: 1,
   },
   feedbackSuccess: {
-    backgroundColor: "#E8F5E9",
-    borderColor: "#81C784",
+    backgroundColor: colors.successBg,
+    borderColor: colors.successBorder,
   },
   feedbackError: {
-    backgroundColor: "#FFEBEE",
-    borderColor: "#E57373",
+    backgroundColor: colors.dangerBg,
+    borderColor: colors.dangerBorder,
   },
   feedbackInfo: {
-    backgroundColor: "#FFF8E1",
-    borderColor: "#FFE082",
+    backgroundColor: colors.infoBg,
+    borderColor: colors.infoBorder,
   },
   feedbackText: {
     fontSize: 13,
     lineHeight: 18,
   },
   feedbackTextSuccess: {
-    color: "#2E7D32",
+    color: colors.success,
     fontWeight: "bold",
   },
   feedbackTextError: {
@@ -662,7 +601,7 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
   },
   feedbackTextInfo: {
-    color: "#F57F17",
+    color: colors.info,
     fontWeight: "bold",
   },
   loggedInSection: {
@@ -670,30 +609,30 @@ const styles = StyleSheet.create({
     gap: 16,
   },
   userInfoCard: {
-    backgroundColor: "#FAFAFA",
+    backgroundColor: "#FFFAFB",
     borderWidth: 1,
-    borderColor: "#E0E0E0",
-    borderRadius: 6,
+    borderColor: colors.primaryBorder,
+    borderRadius: 14,
     padding: 16,
   },
   welcomeText: {
     fontSize: 15,
-    color: "#333333",
+    color: colors.text,
     marginBottom: 6,
   },
   userInfoDetail: {
     fontSize: 13,
-    color: "#666666",
+    color: colors.textMuted,
     lineHeight: 18,
   },
   formSection: {
-    gap: 14,
+    gap: 12,
   },
   tabContainer: {
     flexDirection: "row",
     borderWidth: 1,
-    borderColor: "#2E7D32",
-    borderRadius: 6,
+    borderColor: colors.primaryBorder,
+    borderRadius: 14,
     overflow: "hidden",
     marginBottom: 4,
   },
@@ -701,88 +640,44 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingVertical: 10,
     alignItems: "center",
-    backgroundColor: "#F4F8F4",
+    backgroundColor: colors.bg,
   },
   tabButtonActive: {
-    backgroundColor: "#2E7D32",
+    backgroundColor: colors.primary,
   },
   tabText: {
-    fontFamily: Platform.OS === "ios" ? "Courier" : "monospace",
     fontSize: 12,
     fontWeight: "bold",
-    color: "#2E7D32",
+    color: colors.primary,
   },
   tabTextActive: {
     color: "#FFFFFF",
   },
-  inputGroup: {
-    gap: 4,
-  },
-  labelRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-  },
-  inputLabel: {
-    fontFamily: Platform.OS === "ios" ? "Courier" : "monospace",
-    fontSize: 13,
-    fontWeight: "bold",
-    color: "#2E7D32",
-  },
-  required: {
-    color: "#D32F2F",
-  },
-  toggleText: {
-    fontSize: 12,
-    color: "#2E7D32",
-    fontWeight: "600",
-  },
-  input: {
-    borderWidth: 1.5,
-    borderColor: "#2E7D32",
-    borderRadius: 6,
-    paddingHorizontal: 12,
-    paddingVertical: Platform.OS === "ios" ? 10 : 8,
-    fontSize: 14,
-    color: "#333333",
-    backgroundColor: "#FAFAFA",
-  },
-  inputError: {
-    borderColor: "#D32F2F",
-    backgroundColor: "#FFF8F8",
-  },
-  errorText: {
-    fontSize: 12,
-    color: "#D32F2F",
-    marginTop: 2,
-  },
   button: {
-    paddingVertical: 12,
+    paddingVertical: 14,
     paddingHorizontal: 16,
-    borderRadius: 6,
+    borderRadius: 14,
     alignItems: "center",
     justifyContent: "center",
   },
   submitButton: {
-    backgroundColor: "#2E7D32",
-    marginTop: 6,
+    backgroundColor: colors.primary,
+    marginTop: 4,
   },
   submitButtonText: {
-    fontFamily: Platform.OS === "ios" ? "Courier" : "monospace",
     color: "#FFFFFF",
     fontWeight: "bold",
-    fontSize: 14,
+    fontSize: 15,
   },
   logoutButton: {
-    backgroundColor: "#FFEBEE",
-    borderWidth: 1.5,
-    borderColor: "#D32F2F",
+    backgroundColor: "#FFE4EA",
+    borderWidth: 1,
+    borderColor: colors.primaryBorder,
   },
   logoutButtonText: {
-    fontFamily: Platform.OS === "ios" ? "Courier" : "monospace",
-    color: "#D32F2F",
+    color: colors.primaryDark,
     fontWeight: "bold",
-    fontSize: 14,
+    fontSize: 15,
   },
   buttonDisabled: {
     opacity: 0.7,

@@ -1,24 +1,22 @@
-
 import { useState } from "react";
 import {
-    Platform,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
 
 import * as SecureStore from "expo-secure-store";
 import { supabase } from "../lib/supabase";
+import { colors } from "../theme";
 
 const TOKEN_KEY = "skincare_test_token";
 const TEST_TOKEN = "SKINCARE_TEST_123";
 
 export default function SupabaseTest() {
-  const [status, setStatus] = useState(
-    "Belum dilakukan pengujian"
-  );
+  const [status, setStatus] = useState("Belum dilakukan pengujian");
 
   const [token, setToken] = useState("");
   const [loading, setLoading] = useState(false);
@@ -28,33 +26,25 @@ export default function SupabaseTest() {
     setLoading(true);
 
     try {
-      const url =
-        process.env.EXPO_PUBLIC_SUPABASE_URL;
+      const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
 
-      const key =
-        process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
+      const key = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
 
-      const response = await fetch(
-        `${url}/auth/v1/settings`,
-        {
-          headers: {
-            apikey: key!,
-          },
-        }
-      );
+      const response = await fetch(`${url}/auth/v1/settings`, {
+        headers: {
+          apikey: key!,
+        },
+      });
 
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);
       }
 
-      const { error } =
-        await supabase.auth.getSession();
+      const { error } = await supabase.auth.getSession();
 
       if (error) throw error;
 
-      setStatus(
-        "✅ Berhasil terhubung ke Supabase!"
-      );
+      setStatus("✅ Berhasil terhubung ke Supabase!");
     } catch (error) {
       setStatus("❌ " + String(error));
     } finally {
@@ -63,13 +53,9 @@ export default function SupabaseTest() {
   };
 
   // Menjalankan operasi SecureStore
-  const runSecureStore = async (
-    action: () => Promise<void>
-  ) => {
+  const runSecureStore = async (action: () => Promise<void>) => {
     if (Platform.OS === "web") {
-      setStatus(
-        "⚠️ SecureStore harus diuji di Android/iOS."
-      );
+      setStatus("⚠️ SecureStore harus diuji di Android/iOS.");
       return;
     }
 
@@ -83,10 +69,7 @@ export default function SupabaseTest() {
   // Menyimpan token
   const saveToken = () =>
     runSecureStore(async () => {
-      await SecureStore.setItemAsync(
-        TOKEN_KEY,
-        TEST_TOKEN
-      );
+      await SecureStore.setItemAsync(TOKEN_KEY, TEST_TOKEN);
 
       setStatus("✅ Token berhasil disimpan");
     });
@@ -94,15 +77,14 @@ export default function SupabaseTest() {
   // Mengambil token
   const loadToken = () =>
     runSecureStore(async () => {
-      const savedToken =
-        await SecureStore.getItemAsync(TOKEN_KEY);
+      const savedToken = await SecureStore.getItemAsync(TOKEN_KEY);
 
       setToken(savedToken ?? "");
 
       setStatus(
         savedToken
           ? "✅ Token berhasil diambil"
-          : "⚠️ Tidak ada token tersimpan"
+          : "⚠️ Tidak ada token tersimpan",
       );
     });
 
@@ -117,59 +99,36 @@ export default function SupabaseTest() {
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <View style={styles.card}>
-        <Text style={styles.title}>
-          Supabase & SecureStore Test
-        </Text>
+        <Text style={styles.title}>Supabase & SecureStore Test</Text>
 
-        <Text style={styles.subtitle}>
-          Skincare Ingredient Checker
-        </Text>
+        <Text style={styles.subtitle}>Skincare Ingredient Checker</Text>
 
         <TouchableOpacity
-          style={styles.button}
+          style={[styles.button, loading && { opacity: 0.7 }]}
           onPress={testConnection}
           disabled={loading}
         >
           <Text style={styles.buttonText}>
-            {loading
-              ? "CONNECTING..."
-              : "[ TEST CONNECTION ]"}
+            {loading ? "Connecting..." : "Test connection"}
           </Text>
         </TouchableOpacity>
 
-        <TouchableOpacity
-          style={styles.button}
-          onPress={saveToken}
-        >
-          <Text style={styles.buttonText}>
-            [ SAVE TOKEN ]
-          </Text>
+        <TouchableOpacity style={styles.button} onPress={saveToken}>
+          <Text style={styles.buttonText}>Save token</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity
-          style={styles.button}
-          onPress={loadToken}
-        >
-          <Text style={styles.buttonText}>
-            [ LOAD TOKEN ]
-          </Text>
+        <TouchableOpacity style={styles.button} onPress={loadToken}>
+          <Text style={styles.buttonText}>Load token</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity
-          style={styles.button}
-          onPress={deleteToken}
-        >
-          <Text style={styles.buttonText}>
-            [ DELETE TOKEN ]
-          </Text>
+        <TouchableOpacity style={styles.button} onPress={deleteToken}>
+          <Text style={styles.buttonText}>Delete token</Text>
         </TouchableOpacity>
 
         <View style={styles.result}>
           <Text style={styles.status}>{status}</Text>
 
-          <Text style={styles.token}>
-            Token: {token || "(kosong)"}
-          </Text>
+          <Text style={styles.token}>Token: {token || "(kosong)"}</Text>
         </View>
       </View>
     </ScrollView>
@@ -181,7 +140,7 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#F4F8F4",
+    backgroundColor: colors.bg,
     padding: 20,
   },
   card: {
@@ -189,47 +148,45 @@ const styles = StyleSheet.create({
     maxWidth: 400,
     padding: 20,
     borderWidth: 1,
-    borderColor: "#2E7D32",
-    borderRadius: 8,
-    backgroundColor: "#FFFFFF",
+    borderColor: colors.primaryBorder,
+    borderRadius: 24,
+    backgroundColor: colors.card,
   },
   title: {
     fontSize: 20,
     fontWeight: "bold",
-    color: "#2E7D32",
+    color: colors.text,
     textAlign: "center",
   },
   subtitle: {
     fontSize: 13,
     textAlign: "center",
-    color: "#777",
+    color: colors.textMuted,
     marginVertical: 12,
   },
   button: {
-    backgroundColor: "#E8F5E9",
-    borderWidth: 1,
-    borderColor: "#2E7D32",
-    borderRadius: 4,
-    padding: 12,
+    backgroundColor: colors.primary,
+    borderRadius: 14,
+    padding: 14,
     marginVertical: 6,
   },
   buttonText: {
     textAlign: "center",
-    color: "#2E7D32",
+    color: "#FFFFFF",
     fontWeight: "bold",
   },
   result: {
     marginTop: 20,
     padding: 15,
-    backgroundColor: "#F1F8E9",
-    borderRadius: 5,
+    backgroundColor: colors.primarySoft,
+    borderRadius: 14,
   },
   status: {
-    color: "#2E7D32",
+    color: colors.primaryDark,
     fontWeight: "bold",
   },
   token: {
     marginTop: 10,
-    color: "#333",
+    color: colors.text,
   },
 });

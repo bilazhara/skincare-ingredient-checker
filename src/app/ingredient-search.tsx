@@ -3,19 +3,21 @@ import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
-  SafeAreaView,
   StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
   View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
+import BottomNav from "../components/BottomNav";
 import {
   getSearchHistory,
   saveSearchHistory,
   searchIngredientsWithRetry,
 } from "../services/ingredientAsync";
+import { colors } from "../theme";
 
 import type { Ingredient } from "../types/ingredient";
 
@@ -90,13 +92,13 @@ export default function IngredientSearch() {
   );
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={["top"]}>
       <View style={styles.header}>
         <TouchableOpacity
           onPress={() => router.replace("/")}
           style={styles.backButton}
         >
-          <Text style={styles.backText}>← KEMBALI</Text>
+          <Text style={styles.backText}>← Kembali</Text>
         </TouchableOpacity>
 
         <Text style={styles.title}>Ingredient Information</Text>
@@ -112,7 +114,7 @@ export default function IngredientSearch() {
         <TextInput
           style={styles.input}
           placeholder="Contoh: Niacinamide"
-          placeholderTextColor="#888"
+          placeholderTextColor={colors.placeholder}
           value={search}
           onChangeText={setSearch}
           onSubmitEditing={handleSearch}
@@ -125,7 +127,7 @@ export default function IngredientSearch() {
           onPress={handleSearch}
           disabled={loading}
         >
-          <Text style={styles.buttonText}>[ CARI INGREDIENT ]</Text>
+          <Text style={styles.buttonText}>Cari ingredient</Text>
         </TouchableOpacity>
       </View>
 
@@ -148,7 +150,7 @@ export default function IngredientSearch() {
 
       {loading && (
         <View style={styles.messageContainer}>
-          <ActivityIndicator size="large" color="#438A5E" />
+          <ActivityIndicator size="large" color={colors.primary} />
           <Text style={styles.infoText}>Mengambil data dari API...</Text>
         </View>
       )}
@@ -169,6 +171,7 @@ export default function IngredientSearch() {
       )}
 
       <FlatList
+        style={styles.flatList}
         data={ingredients}
         keyExtractor={(item, index) => (item.id ? `${item.id}-${index}` : index.toString())}
         renderItem={renderIngredient}
@@ -181,6 +184,8 @@ export default function IngredientSearch() {
           </Text>
         }
       />
+
+      <BottomNav active="search" />
     </SafeAreaView>
   );
 }
@@ -193,7 +198,7 @@ const styles = StyleSheet.create({
   historyTitle: {
     fontSize: 12,
     fontWeight: "bold",
-    color: "#438A5E",
+    color: colors.primary,
     marginBottom: 6,
   },
   historyRow: {
@@ -202,47 +207,47 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   historyChip: {
-    backgroundColor: "#E4F1E6",
-    borderRadius: 14,
+    backgroundColor: colors.primarySoft,
+    borderRadius: 999,
     paddingHorizontal: 12,
     paddingVertical: 6,
   },
   historyText: {
     fontSize: 12,
-    color: "#285B38",
+    color: colors.primaryDark,
   },
   container: {
     flex: 1,
-    backgroundColor: "#F5F9F5",
+    backgroundColor: colors.bg,
   },
   header: {
     padding: 20,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.card,
     borderBottomWidth: 1,
-    borderColor: "#D5E8D5",
+    borderColor: colors.primaryBorder,
   },
   backButton: {
     marginBottom: 18,
     alignSelf: "flex-start",
   },
   backText: {
-    color: "#2E7D32",
+    color: colors.primary,
     fontWeight: "bold",
     fontSize: 13,
   },
   title: {
     fontSize: 23,
     fontWeight: "bold",
-    color: "#285B38",
+    color: colors.text,
   },
   subtitle: {
     fontSize: 14,
-    color: "#666666",
+    color: colors.textMuted,
     marginTop: 8,
   },
   source: {
     fontSize: 12,
-    color: "#438A5E",
+    color: colors.primary,
     marginTop: 8,
   },
   searchContainer: {
@@ -250,18 +255,18 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   input: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.card,
     borderWidth: 1,
-    borderColor: "#90C695",
-    borderRadius: 8,
+    borderColor: colors.primaryBorder,
+    borderRadius: 14,
     padding: 12,
-    color: "#285B38",
+    color: colors.text,
     fontSize: 15,
   },
   searchButton: {
     padding: 14,
-    backgroundColor: "#438A5E",
-    borderRadius: 8,
+    backgroundColor: colors.primary,
+    borderRadius: 14,
     alignItems: "center",
   },
   disabledButton: {
@@ -278,21 +283,24 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   infoText: {
-    color: "#666666",
+    color: colors.textMuted,
     textAlign: "center",
     padding: 12,
   },
   errorText: {
-    color: "#D32F2F",
+    color: colors.danger,
     textAlign: "center",
     padding: 14,
   },
   resultCount: {
     fontSize: 14,
-    color: "#2E7D32",
+    color: colors.primary,
     fontWeight: "bold",
     paddingHorizontal: 20,
     paddingBottom: 10,
+  },
+  flatList: {
+    flex: 1,
   },
   list: {
     paddingHorizontal: 20,
@@ -301,33 +309,33 @@ const styles = StyleSheet.create({
     flexGrow: 1,
   },
   card: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.card,
     borderWidth: 1,
-    borderColor: "#C8DFC8",
-    borderRadius: 10,
+    borderColor: colors.primaryBorder,
+    borderRadius: 16,
     padding: 16,
     gap: 5,
   },
   ingredientName: {
     fontWeight: "bold",
     fontSize: 16,
-    color: "#285B38",
+    color: colors.text,
     marginBottom: 10,
   },
   label: {
     fontSize: 13,
     fontWeight: "bold",
-    color: "#438A5E",
+    color: colors.primary,
     marginTop: 6,
   },
   value: {
     fontSize: 13,
-    color: "#444444",
+    color: "#5A4650",
     lineHeight: 20,
   },
   footer: {
     fontSize: 11,
-    color: "#777777",
+    color: colors.neutralText,
     textAlign: "center",
     marginTop: 15,
   },

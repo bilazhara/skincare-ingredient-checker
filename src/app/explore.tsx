@@ -10,6 +10,7 @@ import {
 
 import { getLocalIngredients } from "../data";
 import styles from "../styles";
+import { colors } from "../theme";
 import type { Ingredient } from "../types";
 
 export default function Explore() {
@@ -58,7 +59,7 @@ export default function Explore() {
 
         {loading && (
           <View style={{ paddingVertical: 20, alignItems: "center" }}>
-            <ActivityIndicator size="large" color="#2E7D32" />
+            <ActivityIndicator size="large" color={colors.primary} />
             <Text style={[styles.selectedText, { marginTop: 8 }]}>
               Memuat data bahan...
             </Text>
@@ -67,12 +68,12 @@ export default function Explore() {
 
         {!!error && (
           <View style={{ paddingVertical: 12 }}>
-            <Text style={{ color: "#D32F2F", marginBottom: 8 }}>{error}</Text>
+            <Text style={{ color: colors.danger, marginBottom: 8 }}>{error}</Text>
             <TouchableOpacity
-              style={[styles.checkButton, { paddingVertical: 8 }]}
+              style={[styles.checkButton, { paddingVertical: 10 }]}
               onPress={loadData}
             >
-              <Text style={styles.checkButtonText}>[ COBA LAGI ]</Text>
+              <Text style={styles.checkButtonText}>Coba lagi</Text>
             </TouchableOpacity>
           </View>
         )}
@@ -95,7 +96,7 @@ export default function Explore() {
           onPress={handleBack}
           activeOpacity={0.8}
         >
-          <Text style={styles.checkButtonText}>[ KEMBALI ]</Text>
+          <Text style={styles.checkButtonText}>Kembali</Text>
         </TouchableOpacity>
       </View>
     </ScrollView>
