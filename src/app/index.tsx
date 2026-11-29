@@ -1,22 +1,20 @@
-
-import { Link, useRouter } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
 import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
-  Platform,
-  SafeAreaView,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
   View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
+import BottomNav from "../components/BottomNav";
 import { combinations, ingredients } from "../data";
 import { useAuth } from "../context/AuthContext";
-import { supabase } from "../lib/supabase";
 import styles from "../styles";
+import { colors } from "../theme";
 import type { CombineResult, Ingredient } from "../types";
 import { checkCombination } from "../utils";
 
@@ -26,38 +24,36 @@ const getStatus = (r?: CombineResult) => {
     return {
       label: "AMAN DIPAKAI BARENG",
       icon: "✅",
-      color: "#2E7D32",
-      bg: "#F1F8F1",
+      color: colors.success,
+      bg: colors.successBg,
     };
 
   if (r === "caution")
     return {
       label: "HATI-HATI",
       icon: "⚠️",
-      color: "#F57C00",
-      bg: "#FFF8EE",
+      color: colors.warning,
+      bg: colors.warningBg,
     };
 
   if (r === "avoid")
     return {
       label: "HINDARI",
       icon: "❌",
-      color: "#D32F2F",
-      bg: "#FDF1F1",
+      color: colors.danger,
+      bg: colors.dangerBg,
     };
 
   return {
     label: "BELUM ADA DATA",
     icon: "❔",
-    color: "#777777",
-    bg: "#F5F5F5",
+    color: colors.neutralText,
+    bg: colors.neutralBg,
   };
 };
 
 export default function Index() {
-  const router = useRouter();
   const { user, isLoading } = useAuth();
-  const [loggingOut, setLoggingOut] = useState(false);
 
   const [search, setSearch] = useState("");
   const [selected1, setSelected1] = useState<string | null>(null);
@@ -141,7 +137,7 @@ export default function Index() {
             isSelected && styles.tagTextSelected,
           ]}
         >
-          [ {item.name} ]
+          {item.name}
         </Text>
       </TouchableOpacity>
     );
@@ -155,12 +151,11 @@ export default function Index() {
           { justifyContent: "center", alignItems: "center" },
         ]}
       >
-        <ActivityIndicator size="large" color="#2E7D32" />
+        <ActivityIndicator size="large" color={colors.primary} />
         <Text
           style={{
             marginTop: 12,
-            color: "#2E7D32",
-            fontFamily: Platform.OS === "ios" ? "Courier" : "monospace",
+            color: colors.primary,
             fontSize: 13,
           }}
         >
@@ -171,78 +166,16 @@ export default function Index() {
   }
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView style={styles.safeArea} edges={["top"]}>
       <ScrollView
-        contentContainerStyle={styles.scrollContainer}
+        contentContainerStyle={[
+          styles.scrollContainer,
+          { justifyContent: "flex-start" },
+        ]}
         keyboardShouldPersistTaps="handled"
       >
         <View style={styles.cardContainer}>
-          <Text style={styles.title}>
-            Skincare Ingredient Checker
-          </Text>
-
-          {user && (
-            <View
-              style={{
-                backgroundColor: "#E8F5E9",
-                borderWidth: 1,
-                borderColor: "#81C784",
-                borderRadius: 6,
-                padding: 10,
-                marginBottom: 16,
-                flexDirection: "row",
-                justifyContent: "space-between",
-                alignItems: "center",
-              }}
-            >
-              <View style={{ flex: 1, marginRight: 8 }}>
-                <Text
-                  style={{
-                    fontFamily: Platform.OS === "ios" ? "Courier" : "monospace",
-                    color: "#2E7D32",
-                    fontSize: 12,
-                    fontWeight: "bold",
-                  }}
-                  numberOfLines={1}
-                >
-                  👤 {user.email}
-                </Text>
-              </View>
-
-              <TouchableOpacity
-                onPress={async () => {
-                  if (loggingOut) return;
-                  setLoggingOut(true);
-                  try {
-                    await supabase.auth.signOut();
-                  } finally {
-                    setLoggingOut(false);
-                  }
-                }}
-                disabled={loggingOut}
-                activeOpacity={0.8}
-                style={{
-                  backgroundColor: "#FFEBEE",
-                  borderWidth: 1,
-                  borderColor: "#D32F2F",
-                  paddingHorizontal: 8,
-                  paddingVertical: 5,
-                  borderRadius: 4,
-                }}
-              >
-                <Text
-                  style={{
-                    fontFamily: Platform.OS === "ios" ? "Courier" : "monospace",
-                    color: "#D32F2F",
-                    fontSize: 11,
-                    fontWeight: "bold",
-                  }}
-                >
-                  {loggingOut ? "LOGOUT..." : "[ LOGOUT ]"}
-                </Text>
-              </TouchableOpacity>
-            </View>
-          )}
+          <Text style={styles.title}>Skincare checker</Text>
 
           {!isResultMode ? (
             <>
@@ -251,10 +184,15 @@ export default function Index() {
               </Text>
 
               <View style={styles.searchBox}>
+                <Ionicons
+                  name="search-outline"
+                  size={18}
+                  color={colors.placeholder}
+                />
                 <TextInput
                   style={styles.searchInput}
-                  placeholder="Cari bahan..."
-                  placeholderTextColor="#777"
+                  placeholder="Cari bahan"
+                  placeholderTextColor={colors.placeholder}
                   value={search}
                   onChangeText={setSearch}
                 />
@@ -297,84 +235,7 @@ export default function Index() {
                       styles.checkButtonTextDisabled,
                   ]}
                 >
-                  [ CEK ]
-                </Text>
-              </TouchableOpacity>
-
-              {/* Fitur: External API Ingredient */}
-              <TouchableOpacity
-                style={[
-                  styles.checkButton,
-                  { marginTop: 12 },
-                ]}
-                onPress={() =>
-                  router.push("/ingredient-search")
-                }
-                activeOpacity={0.8}
-              >
-                <Text style={styles.checkButtonText}>
-                  [ CARI INFO INGREDIENT ]
-                </Text>
-              </TouchableOpacity>
-
-              {/* Navigasi Explore menggunakan Link */}
-              <Link href="/explore" asChild>
-                <TouchableOpacity
-                  style={StyleSheet.flatten([
-                    styles.checkButton,
-                    { marginTop: 12 },
-                  ])}
-                  activeOpacity={0.8}
-                >
-                  <Text style={styles.checkButtonText}>
-                    [ EXPLORE ]
-                  </Text>
-                </TouchableOpacity>
-              </Link>
-
-              {/* Fitur: Test Promise & External API */}
-              <TouchableOpacity
-                style={[
-                  styles.checkButton,
-                  { marginTop: 8 },
-                ]}
-                onPress={() => router.push("/api-test")}
-                activeOpacity={0.8}
-              >
-                <Text style={styles.checkButtonText}>
-                  [ TEST PROMISE & API ]
-                </Text>
-              </TouchableOpacity>
-
-              {/* MODUL 4: Supabase & SecureStore */}
-              <TouchableOpacity
-                style={[
-                  styles.checkButton,
-                  { marginTop: 8 },
-                ]}
-                onPress={() =>
-                  router.push("/supabase-test")
-                }
-                activeOpacity={0.8}
-              >
-                <Text style={styles.checkButtonText}>
-                  [ TEST SUPABASE & SECURESTORE ]
-                </Text>
-              </TouchableOpacity>
-
-              {/* MODUL 4: Authentication (Register, Login, Logout) */}
-              <TouchableOpacity
-                style={[
-                  styles.checkButton,
-                  { marginTop: 8 },
-                ]}
-                onPress={() =>
-                  router.push("/auth-test")
-                }
-                activeOpacity={0.8}
-              >
-                <Text style={styles.checkButtonText}>
-                  [ MODUL 4: AUTHENTICATION ]
+                  Cek kombinasi
                 </Text>
               </TouchableOpacity>
             </>
@@ -448,13 +309,15 @@ export default function Index() {
                 activeOpacity={0.8}
               >
                 <Text style={styles.checkButtonText}>
-                  [ CEK LAGI / RESET ]
+                  Cek lagi / Reset
                 </Text>
               </TouchableOpacity>
             </>
           )}
         </View>
       </ScrollView>
+
+      <BottomNav active="home" />
     </SafeAreaView>
   );
 }

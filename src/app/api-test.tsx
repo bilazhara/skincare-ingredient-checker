@@ -14,6 +14,7 @@ import {
   searchIngredientsWithPromise,
   validateIngredientKeyword,
 } from "../services/ingredientApi";
+import { colors } from "../theme";
 import type { Ingredient } from "../types/ingredient";
 
 export default function ApiTest() {
@@ -87,7 +88,7 @@ export default function ApiTest() {
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-        <Text style={styles.backText}>← KEMBALI</Text>
+        <Text style={styles.backText}>← Kembali</Text>
       </TouchableOpacity>
 
       <Text style={styles.title}>External API & Promise Test</Text>
@@ -102,7 +103,7 @@ export default function ApiTest() {
           value={keyword}
           onChangeText={setKeyword}
           placeholder="Contoh: niacinamide"
-          placeholderTextColor="#888"
+          placeholderTextColor={colors.placeholder}
           autoCapitalize="none"
         />
       </View>
@@ -127,7 +128,7 @@ export default function ApiTest() {
 
       {loading && (
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color="#284F3B" />
+          <ActivityIndicator size="large" color={colors.primary} />
           <Text style={styles.loadingText}>Memproses Promise...</Text>
         </View>
       )}
@@ -172,7 +173,7 @@ const styles = StyleSheet.create({
     padding: 20,
     paddingTop: 20,
     gap: 12,
-    backgroundColor: "#F5F8F5",
+    backgroundColor: colors.bg,
     flexGrow: 1,
   },
   backButton: {
@@ -180,18 +181,18 @@ const styles = StyleSheet.create({
     alignSelf: "flex-start",
   },
   backText: {
-    color: "#2E7D32",
+    color: colors.primary,
     fontWeight: "bold",
     fontSize: 14,
   },
   title: {
     fontSize: 22,
     fontWeight: "bold",
-    color: "#284F3B",
+    color: colors.text,
   },
   subtitle: {
     fontSize: 14,
-    color: "#555",
+    color: colors.textMuted,
     marginBottom: 6,
   },
   inputContainer: {
@@ -200,16 +201,16 @@ const styles = StyleSheet.create({
   inputLabel: {
     fontSize: 13,
     fontWeight: "600",
-    color: "#284F3B",
+    color: colors.text,
   },
   input: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.card,
     borderWidth: 1,
-    borderColor: "#90C695",
-    borderRadius: 8,
+    borderColor: colors.primaryBorder,
+    borderRadius: 14,
     padding: 12,
     fontSize: 14,
-    color: "#284F3B",
+    color: colors.text,
   },
   buttonRow: {
     flexDirection: "row",
@@ -218,15 +219,15 @@ const styles = StyleSheet.create({
   },
   button: {
     flex: 1,
-    padding: 12,
-    borderRadius: 8,
+    padding: 14,
+    borderRadius: 14,
     alignItems: "center",
   },
   buttonPrimary: {
-    backgroundColor: "#2E7D32",
+    backgroundColor: colors.primary,
   },
   buttonReject: {
-    backgroundColor: "#C62828",
+    backgroundColor: colors.primaryDark,
   },
   buttonText: {
     color: "white",
@@ -239,15 +240,15 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   loadingText: {
-    color: "#284F3B",
+    color: colors.primary,
     fontSize: 13,
   },
   errorBox: {
-    backgroundColor: "#FFEBEE",
+    backgroundColor: colors.dangerBg,
     borderLeftWidth: 4,
     borderLeftColor: "#C62828",
     padding: 12,
-    borderRadius: 6,
+    borderRadius: 10,
   },
   error: {
     color: "#C62828",
@@ -255,38 +256,38 @@ const styles = StyleSheet.create({
     fontWeight: "500",
   },
   successBox: {
-    backgroundColor: "#E8F5E9",
+    backgroundColor: colors.successBg,
     borderLeftWidth: 4,
-    borderLeftColor: "#2E7D32",
+    borderLeftColor: colors.success,
     padding: 12,
-    borderRadius: 6,
+    borderRadius: 10,
   },
   success: {
-    color: "#2E7D32",
+    color: colors.success,
     fontWeight: "bold",
     fontSize: 13,
   },
   card: {
     backgroundColor: "white",
     padding: 14,
-    borderRadius: 8,
+    borderRadius: 16,
     borderWidth: 1,
-    borderColor: "#C8DFC8",
+    borderColor: colors.primaryBorder,
     gap: 4,
   },
   name: {
     fontSize: 15,
     fontWeight: "bold",
-    color: "#284F3B",
+    color: colors.text,
     marginBottom: 4,
   },
   detailLabel: {
     fontWeight: "bold",
-    color: "#438A5E",
+    color: colors.primary,
   },
   detailText: {
     fontSize: 12,
-    color: "#444",
+    color: "#5A4650",
     lineHeight: 18,
   },
 });

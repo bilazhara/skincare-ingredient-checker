@@ -13,6 +13,7 @@ import { useColorScheme } from 'react-native';
 
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
 import { AuthProvider, useAuth } from '../context/AuthContext';
+import { colors } from '../theme';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -39,63 +40,40 @@ function NavigationGuard() {
   }, [user, isLoading, segments, navigationState?.key, router]);
 
   return (
-    <Stack>
+    <Stack
+      screenOptions={{
+        headerStyle: { backgroundColor: colors.bg },
+        headerTintColor: colors.primary,
+        headerShadowVisible: false,
+        contentStyle: { backgroundColor: colors.bg },
+      }}
+    >
+      {/* Layar dengan tampilan sendiri (tanpa header bawaan) */}
       <Stack.Screen
         name="login"
-        options={{
-          title: 'Masuk (Login)',
-          headerStyle: { backgroundColor: '#F1F8F1' },
-          headerTintColor: '#2E7D32',
-          headerBackVisible: false,
-        }}
+        options={{ title: 'Masuk (Login)', headerShown: false }}
       />
       <Stack.Screen
         name="index"
-        options={{
-          title: 'Skincare Checker',
-          headerStyle: { backgroundColor: '#F1F8F1' },
-          headerTintColor: '#2E7D32',
-        }}
+        options={{ title: 'Skincare Checker', headerShown: false }}
       />
       <Stack.Screen
-        name="explore"
-        options={{
-          title: 'Daftar Bahan',
-          headerStyle: { backgroundColor: '#F1F8F1' },
-          headerTintColor: '#2E7D32',
-        }}
+        name="profile"
+        options={{ title: 'Profil', headerShown: false }}
       />
       <Stack.Screen
         name="ingredient-search"
-        options={{
-          title: 'Pencarian Bahan API',
-          headerStyle: { backgroundColor: '#F1F8F1' },
-          headerTintColor: '#2E7D32',
-        }}
+        options={{ title: 'Pencarian Bahan API', headerShown: false }}
       />
-      <Stack.Screen
-        name="api-test"
-        options={{
-          title: 'Test API & Promise',
-          headerStyle: { backgroundColor: '#F1F8F1' },
-          headerTintColor: '#2E7D32',
-        }}
-      />
-      <Stack.Screen
-        name="auth-test"
-        options={{
-          title: 'Fitur Authentication',
-          headerStyle: { backgroundColor: '#F1F8F1' },
-          headerTintColor: '#2E7D32',
-        }}
-      />
+
+      {/* Layar lain tetap pakai header bawaan, warnanya sudah pink */}
+      <Stack.Screen name="explore" options={{ title: 'Daftar Bahan' }} />
+      <Stack.Screen name="scan" options={{ title: 'Scan Label' }} />
+      <Stack.Screen name="api-test" options={{ title: 'Test API & Promise' }} />
+      <Stack.Screen name="auth-test" options={{ title: 'Fitur Authentication' }} />
       <Stack.Screen
         name="supabase-test"
-        options={{
-          title: 'Test Supabase & SecureStore',
-          headerStyle: { backgroundColor: '#F1F8F1' },
-          headerTintColor: '#2E7D32',
-        }}
+        options={{ title: 'Test Supabase & SecureStore' }}
       />
     </Stack>
   );
