@@ -22,7 +22,9 @@ type IconName = keyof typeof Ionicons.glyphMap;
 const DEV_TOOLS: { label: string; icon: IconName; href: string }[] = [
   { label: "Explore (Daftar Bahan)", icon: "compass-outline", href: "/explore" },
   { label: "Test API & Promise", icon: "code-slash-outline", href: "/api-test" },
-  {
+  { label: "Pengingat Lokal (Notifikasi)", icon: "notifications-outline", href: "/reminder" },
+  { label: "Token Push", icon: "key-outline", href: "/push-token" },
+  { 
     label: "Test Supabase & SecureStore",
     icon: "server-outline",
     href: "/supabase-test",

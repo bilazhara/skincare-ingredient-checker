@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "782725392995",
+    "project_id": "mobile-notification-8770c",
+    "storage_bucket": "mobile-notification-8770c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:782725392995:android:918dc665cd98517e3ae656",
+        "android_client_info": {
+          "package_name": "com.bilaazhara.modul6"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAFil_is0zie9eJegtBjB1kcshFokmaRTg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:782725392995:android:ec794fb7d9336a2d3ae656",
+        "android_client_info": {
+          "package_name": "com.bilazhara.skincarechecker"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAFil_is0zie9eJegtBjB1kcshFokmaRTg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
