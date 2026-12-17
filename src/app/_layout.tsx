@@ -7,6 +7,7 @@ import {
   useSegments,
   useRootNavigationState,
 } from 'expo-router';
+import '../services/notificationService';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import { useColorScheme } from 'react-native';
@@ -75,6 +76,8 @@ function NavigationGuard() {
         name="supabase-test"
         options={{ title: 'Test Supabase & SecureStore' }}
       />
+      <Stack.Screen name="reminder" options={{ title: 'Pengingat Skincare Malam' }} />
+      <Stack.Screen name="push-token" options={{ title: 'Token Push' }} />
     </Stack>
   );
 }
