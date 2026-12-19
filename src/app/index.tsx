@@ -11,8 +11,8 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import BottomNav from "../components/BottomNav";
-import { combinations, ingredients } from "../data";
 import { useAuth } from "../context/AuthContext";
+import { combinations, ingredients } from "../data";
 import styles from "../styles";
 import { colors } from "../theme";
 import type { CombineResult, Ingredient } from "../types";
@@ -60,12 +60,11 @@ export default function Index() {
   const [selected2, setSelected2] = useState<string | null>(null);
   const [isResultMode, setIsResultMode] = useState(false);
 
-  const [result, setResult] = useState<
-    ReturnType<typeof checkCombination>
-  >(undefined);
+  const [result, setResult] =
+    useState<ReturnType<typeof checkCombination>>(undefined);
 
   const filteredIngredients = ingredients.filter((item) =>
-    item.name.toLowerCase().includes(search.toLowerCase())
+    item.name.toLowerCase().includes(search.toLowerCase()),
   );
 
   const isCekDisabled = !selected1 || !selected2;
@@ -75,7 +74,7 @@ export default function Index() {
       const hasilKombinasi = checkCombination(
         combinations,
         selected1,
-        selected2
+        selected2,
       );
 
       setResult(hasilKombinasi);
@@ -118,25 +117,16 @@ export default function Index() {
   };
 
   const renderTag = (item: Ingredient) => {
-    const isSelected =
-      selected1 === item.name || selected2 === item.name;
+    const isSelected = selected1 === item.name || selected2 === item.name;
 
     return (
       <TouchableOpacity
         key={item.id}
-        style={[
-          styles.tag,
-          isSelected && styles.tagSelected,
-        ]}
+        style={[styles.tag, isSelected && styles.tagSelected]}
         onPress={() => handleSelectIngredient(item.name)}
         activeOpacity={0.7}
       >
-        <Text
-          style={[
-            styles.tagText,
-            isSelected && styles.tagTextSelected,
-          ]}
-        >
+        <Text style={[styles.tagText, isSelected && styles.tagTextSelected]}>
           {item.name}
         </Text>
       </TouchableOpacity>
@@ -148,10 +138,14 @@ export default function Index() {
       <SafeAreaView
         style={[
           styles.safeArea,
-          { justifyContent: "center", alignItems: "center" },
+          {
+            justifyContent: "center",
+            alignItems: "center",
+          },
         ]}
       >
         <ActivityIndicator size="large" color={colors.primary} />
+
         <Text
           style={{
             marginTop: 12,
@@ -168,10 +162,8 @@ export default function Index() {
   return (
     <SafeAreaView style={styles.safeArea} edges={["top"]}>
       <ScrollView
-        contentContainerStyle={[
-          styles.scrollContainer,
-          { justifyContent: "flex-start" },
-        ]}
+        style={{ flex: 1 }}
+        contentContainerStyle={styles.scrollContainer}
         keyboardShouldPersistTaps="handled"
       >
         <View style={styles.cardContainer}>
@@ -179,9 +171,7 @@ export default function Index() {
 
           {!isResultMode ? (
             <>
-              <Text style={styles.subtitle}>
-                Pilih 2 bahan untuk dicek
-              </Text>
+              <Text style={styles.subtitle}>Pilih 2 bahan untuk dicek</Text>
 
               <View style={styles.searchBox}>
                 <Ionicons
@@ -189,6 +179,7 @@ export default function Index() {
                   size={18}
                   color={colors.placeholder}
                 />
+
                 <TextInput
                   style={styles.searchInput}
                   placeholder="Cari bahan"
@@ -231,8 +222,7 @@ export default function Index() {
                 <Text
                   style={[
                     styles.checkButtonText,
-                    isCekDisabled &&
-                      styles.checkButtonTextDisabled,
+                    isCekDisabled && styles.checkButtonTextDisabled,
                   ]}
                 >
                   Cek kombinasi
@@ -251,17 +241,11 @@ export default function Index() {
                 ]}
               >
                 <Text style={styles.selectedText}>
-                  Bahan 1:{" "}
-                  <Text style={styles.boldText}>
-                    {selected1}
-                  </Text>
+                  Bahan 1: <Text style={styles.boldText}>{selected1}</Text>
                 </Text>
 
                 <Text style={styles.selectedText}>
-                  Bahan 2:{" "}
-                  <Text style={styles.boldText}>
-                    {selected2}
-                  </Text>
+                  Bahan 2: <Text style={styles.boldText}>{selected2}</Text>
                 </Text>
               </View>
 
@@ -275,16 +259,9 @@ export default function Index() {
                 ]}
               >
                 <View style={styles.resultHeader}>
-                  <Text style={styles.resultIcon}>
-                    {status.icon}
-                  </Text>
+                  <Text style={styles.resultIcon}>{status.icon}</Text>
 
-                  <Text
-                    style={[
-                      styles.resultLabel,
-                      { color: status.color },
-                    ]}
-                  >
+                  <Text style={[styles.resultLabel, { color: status.color }]}>
                     {status.label}
                   </Text>
                 </View>
@@ -294,23 +271,16 @@ export default function Index() {
                 </Text>
 
                 <Text style={styles.resultNote}>
-                  {result
-                    ? result.note
-                    : "Kombinasi ini belum tersedia."}
+                  {result ? result.note : "Kombinasi ini belum tersedia."}
                 </Text>
               </View>
 
               <TouchableOpacity
-                style={[
-                  styles.checkButton,
-                  { marginTop: 24 },
-                ]}
+                style={[styles.checkButton, { marginTop: 24 }]}
                 onPress={handleReset}
                 activeOpacity={0.8}
               >
-                <Text style={styles.checkButtonText}>
-                  Cek lagi / Reset
-                </Text>
+                <Text style={styles.checkButtonText}>Cek lagi / Reset</Text>
               </TouchableOpacity>
             </>
           )}
