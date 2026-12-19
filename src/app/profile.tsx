@@ -24,6 +24,11 @@ const DEV_TOOLS: { label: string; icon: IconName; href: string }[] = [
   { label: "Test API & Promise", icon: "code-slash-outline", href: "/api-test" },
   { label: "Pengingat Lokal (Notifikasi)", icon: "notifications-outline", href: "/reminder" },
   { label: "Token Push", icon: "key-outline", href: "/push-token" },
+  {
+    label: "Pengujian Push Jarak Jauh",
+    icon: "paper-plane-outline",
+    href: "/remote-push-test",
+  },
   { 
     label: "Test Supabase & SecureStore",
     icon: "server-outline",

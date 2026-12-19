@@ -78,6 +78,10 @@ function NavigationGuard() {
       />
       <Stack.Screen name="reminder" options={{ title: 'Pengingat Skincare Malam' }} />
       <Stack.Screen name="push-token" options={{ title: 'Token Push' }} />
+      <Stack.Screen
+        name="remote-push-test"
+        options={{ title: 'Pengujian Push Jarak Jauh' }}
+      />
     </Stack>
   );
 }

@@ -1,5 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import * as Clipboard from "expo-clipboard";
+import { useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import {
   ActivityIndicator,
@@ -16,6 +17,7 @@ import { colors } from "../theme";
 import { registerForPushNotificationsAsync } from "../services/notificationService";
 
 export default function PushTokenScreen() {
+  const router = useRouter();
   const [token, setToken] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -74,6 +76,20 @@ export default function PushTokenScreen() {
         <TouchableOpacity style={styles.secondaryButton} onPress={handleRegister}>
           <Text style={[styles.buttonText, { color: colors.primary }]}>
             Ambil Ulang Token
+          </Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={styles.secondaryButton}
+          onPress={() =>
+            router.push({
+              pathname: "/remote-push-test",
+              params: token ? { token } : undefined,
+            } as never)
+          }
+        >
+          <Text style={[styles.buttonText, { color: colors.primary }]}>
+            Uji Kirim Push Jarak Jauh
           </Text>
         </TouchableOpacity>
       </ScrollView>
